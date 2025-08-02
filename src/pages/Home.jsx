@@ -78,7 +78,7 @@ export default function Home({ currentUser, onLogout }) {
     useEffect(() => {
         const fetchVoterData = async () => {
             try {
-                const response = await axios.get("http://172.20.10.4:8080/api2/survey/voters");
+                const response = await axios.get("http://localhost:8080/api2/survey/voters");
 
                 // Filter the data to only include verified voters
                 const verifiedVoters = response.data.filter(voter => voter.verified);  // Only keep verified voters
@@ -143,7 +143,7 @@ export default function Home({ currentUser, onLogout }) {
 
     const confirmVoted = async () => {
         try {
-            const res = await axios.put(`http://172.20.10.4:8080/api2/file/markAsVoted/${selectedVoterId}`);
+            const res = await axios.put(`http://localhost:8080/api2/file/markAsVoted/${selectedVoterId}`);
             if (res.status === 200) {
                 // Update the votedMap immediately to reflect the UI change
                 setVotedMap((prev) => {
@@ -186,7 +186,7 @@ export default function Home({ currentUser, onLogout }) {
 
     const handleFetchConstituencies = async () => {
         try {
-            const res = await axios.get("http://172.20.10.4:8080/api2/file/distinct-constituencies");
+            const res = await axios.get("http://localhost:8080/api2/file/distinct-constituencies");
             setConstituencies(res.data);
             showSnackbar(`${res.data.length} constituencies loaded`, 'success');
         } catch (e) {
@@ -197,7 +197,7 @@ export default function Home({ currentUser, onLogout }) {
 
     const handleFetchBooths = async () => {
         try {
-            const res = await axios.get("http://172.20.10.4:8080/api2/file/distinct-booths");
+            const res = await axios.get("http://localhost:8080/api2/file/distinct-booths");
             setBooths(res.data);
             showSnackbar(`${res.data.length} booths loaded`, 'info');
         } catch (e) {
@@ -218,7 +218,7 @@ export default function Home({ currentUser, onLogout }) {
                 }
             });
 
-            const res = await axios.get(`http://172.20.10.4:8080/api2/file/filter2?${params.toString()}`);
+            const res = await axios.get(`http://localhost:8080/api2/file/filter2?${params.toString()}`);
             setVoterData(res.data);
             showSnackbar(`${res.data.length} voters found`, 'success');
         } catch (e) {

@@ -116,7 +116,7 @@ export default function Survey({ currentUser, onLogout }) {
 
   const handleGetVoterData = async (id) => {
     try {
-      const response = await axios.get(`http://172.20.10.4:8080/api2/file/getFileData/${id}`);
+      const response = await axios.get(`http://localhost:8080/api2/file/getFileData/${id}`);
       setVoter(response.data);
       showSnackbar('Voter data loaded successfully', 'success');
     } catch (e) {
@@ -151,7 +151,7 @@ export default function Survey({ currentUser, onLogout }) {
     formData.append("ques6", responses["How is the performance of your current MLA?"] || "");
 
     // After the form submission is successful, mark the voter as verified
-    const response = await axios.post("http://172.20.10.4:8080/api2/survey/submit", formData, {
+    const response = await axios.post("http://localhost:8080/api2/survey/submit", formData, {
       headers: {
         "Content-Type": "application/json"
       }

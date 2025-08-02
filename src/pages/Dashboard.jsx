@@ -44,7 +44,7 @@ export default function Dashboard({ currentUser, onLogout }) {
     formData.append("file", file);
     setUploading(true);
     try {
-      const response = await axios.post("http://172.20.10.4:8080/file/upload", formData, {
+      const response = await axios.post("http://localhost:8080/api2/file/upload", formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
       setToast({ open: true, message: response?.data || "File uploaded successfully!", severity: "success" });
@@ -61,7 +61,7 @@ export default function Dashboard({ currentUser, onLogout }) {
 
   const getFileData = async () => {
     try {
-      const res = await axios.get("http://172.20.10.4:8080/file/getFileData");
+      const res = await axios.get("http://localhost:8080/api2/file/getFileData");
       setData(res.data);
     } catch (e) {
       console.error(e);

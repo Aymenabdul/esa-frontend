@@ -58,6 +58,8 @@ export default function Statistics({ currentUser, onLogout }) {
         const [count, setCount] = useState(0);
         
         useEffect(() => {
+            setCount(0);
+            
             if (targetValue === 0) return;
             
             const startTime = Date.now();
@@ -67,7 +69,6 @@ export default function Statistics({ currentUser, onLogout }) {
                 const currentTime = Date.now();
                 const progress = Math.min((currentTime - startTime) / duration, 1);
                 
-                // Easing function for smooth animation
                 const easeOutCubic = 1 - Math.pow(1 - progress, 3);
                 const currentCount = Math.floor(easeOutCubic * targetValue);
                 
@@ -201,16 +202,16 @@ export default function Statistics({ currentUser, onLogout }) {
 
     const handleFetchConstituencyCounters = async () => {
         try {
-            const params = { constituency: selectedConstituency };
-            
-            const boothsRes = await axios.get("http://localhost:8080/api2/file/booths-by-constituency", { params });
-            setTotalBooths(boothsRes.data);
-
-            const votersRes = await axios.get("http://localhost:8080/api2/file/voters-by-constituency", { params });
-            setTotalVoters(votersRes.data);
-
             const constituenciesRes = await axios.get("http://localhost:8080/api2/file/total-constituencies");
             setTotalConstituencies(constituenciesRes.data);
+
+            const params = { constituency: selectedConstituency };
+            
+            const boothsRes = await axios.get("http://localhost:8080/api2/file/total-booths", { params });
+            setTotalBooths(boothsRes.data);
+
+            const votersRes = await axios.get("http://localhost:8080/api2/file/total-voters", { params });
+            setTotalVoters(votersRes.data);
         } catch (e) {
             console.error('Error fetching constituency counter data:', e);
         }
@@ -218,21 +219,16 @@ export default function Statistics({ currentUser, onLogout }) {
 
     const handleFetchFilteredCounters = async () => {
         try {
-            const params = { 
-                constituency: selectedConstituency,
-                booth: selectedBooth 
-            };
-            
-            const votersRes = await axios.get("http://localhost:8080/api2/file/voters-by-constituency-booth", { params });
-            setTotalVoters(votersRes.data);
-
             const constituenciesRes = await axios.get("http://localhost:8080/api2/file/total-constituencies");
             setTotalConstituencies(constituenciesRes.data);
 
-            const boothsRes = await axios.get("http://localhost:8080/api2/file/booths-by-constituency", { 
-                params: { constituency: selectedConstituency } 
-            });
+            const constituencyParams = { constituency: selectedConstituency };
+            const boothsRes = await axios.get("http://localhost:8080/api2/file/total-booths", { params: constituencyParams });
             setTotalBooths(boothsRes.data);
+
+            const voterParams = { constituency: selectedConstituency, booth: selectedBooth };
+            const votersRes = await axios.get("http://localhost:8080/api2/file/total-voters", { params: voterParams });
+            setTotalVoters(votersRes.data);
         } catch (e) {
             console.error('Error fetching filtered counter data:', e);
         }
